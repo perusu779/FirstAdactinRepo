@@ -17,7 +17,7 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 public class BaseMethods {
     public static WebDriver driver;
 
-    public static WebDriver launchBrowser(String browser) {
+    public static WebDriver launchBrowser (String browser) {
          if(browser.equals("chrome")) {
             WebDriverManager.chromedriver().setup();
             driver = new ChromeDriver();
@@ -49,7 +49,7 @@ public class BaseMethods {
     public static String getTitleMathod() {
         return driver.getTitle();
     }
-    public static void refeshMethod() {
+    public static void refreshMethod() {
         driver.navigate().refresh();
     }
 
@@ -68,6 +68,23 @@ public class BaseMethods {
 		}
 		return null;
     }
+    public static String readpositivePropertiesFileMethod(String getPropertyKey){
+        try {
+			FileInputStream readFileInput1 = new FileInputStream(System.getProperty("user.dir")+ "\\src\\main\\resources\\positivetest.properties");
+			Properties propertyfile1 = new Properties();
+			try {
+				propertyfile1.load(readFileInput1);
+			} catch (IOException e) {	
+			}
+			 return propertyfile1.getProperty(getPropertyKey);
+			
+		} catch (FileNotFoundException e) {
+			
+		}
+		return null;
+    }
+
+  
     public static void takesScreenShotMethod(String name) throws Exception {
 		try {
 	        File originScreenShotFile =((TakesScreenshot)driver).getScreenshotAs(OutputType.FILE);
